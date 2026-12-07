@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Free courses — CareerPilot{% endblock %}{% block content %}
+<header class="page-header"><div><div class="eyebrow">LEARN SOMETHING NEW</div><h1>Free learning resources</h1><p class="muted">Curated learning links from established education platforms.</p></div></header>
+<div class="notice">Course access and certificates can change. Some providers offer free learning with optional paid certificates. Check the provider's terms before enrolling.</div>
+<div class="filter-row"><a class="tag" href="{{ url_for('courses') }}">All</a>{% for c in categories %}<a class="tag" href="{{ url_for('courses',category=c) }}">{{ c }}</a>{% endfor %}</div>
+<div class="course-grid">{% for c in courses %}<article class="panel course-card"><span class="tag">{{ c.category }} · {{ c.level }}</span><h2>{{ c.title }}</h2><strong>{{ c.provider }}</strong><p>{{ c.description }}</p><a class="btn outline" href="{{ c.url }}" target="_blank" rel="noopener">Open course ↗</a></article>{% endfor %}</div>{% endblock %}

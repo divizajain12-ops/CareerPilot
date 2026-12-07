@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Mock test history — CareerPilot{% endblock %}{% block content %}
+<header class="page-header"><div><div class="eyebrow">YOUR PRACTICE RECORD</div><h1>Mock test history</h1><p class="muted">Review previous attempts and keep improving.</p></div><a class="btn" href="{{ url_for('practice') }}">Take a test</a></header>
+<section class="panel">{% for a in attempts %}<div class="score-entry"><div><strong>{{ a.topic }}</strong><small>{{ a.attempted_on.strftime('%d %b %Y, %I:%M %p') }}</small></div><strong>{{ a.correct }}/{{ a.total }} · {{ (a.correct/a.total*100)|round|int }}%</strong></div>{% else %}<p class="muted">You haven't attempted a mock test yet.</p>{% endfor %}</section>{% endblock %}
